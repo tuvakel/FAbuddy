@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Aid Buddy - Your Helpful Friend</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-decoration"></div>
+    <div class="bg-decoration"></div>
+    <div class="bg-decoration"></div>
+
+    <div class="container">
+        <div class="header">
+            <div class="buddy-avatar">🏥</div>
+            <h1>First Aid Buddy</h1>
+            <p>I'm here to help you feel better! 💙</p>
+        </div>
+
+        <div class="emergency-bar" onclick="callForHelp()">
+            <span>🚨 EMERGENCY? Get an adult NOW!</span>
+            <span style="font-size: 24px;">👉</span>
+        </div>
+
+        <div class="chat-area" id="chatArea">
+            <div class="message buddy">
+                <div class="message-bubble">
+                    👋 Hi there, brave friend! I'm your First Aid Buddy. I'm here to help if you got a small owie or need to know what to do.
+                    <div class="badge encouraging">You're doing great!</div>
+                </div>
+            </div>
+
+            <div class="message buddy">
+                <div class="message-bubble">
+                    What brings you here today?
+                </div>
+                <div class="quick-replies">
+                    <button class="quick-reply-btn" onclick="selectInjury('cut')">
+                        <span class="emoji">🩹</span>Cut or Scrape
+                    </button>
+                    <button class="quick-reply-btn" onclick="selectInjury('bump')">
+                        <span class="emoji">🤕</span>Bump or Bruise
+                    </button>
+                    <button class="quick-reply-btn" onclick="selectInjury('burn')">
+                        <span class="emoji">🔥</span>Small Burn
+                    </button>
+                    <button class="quick-reply-btn" onclick="selectInjury('other')">
+                        <span class="emoji">💬</span>Something Else
+                    </button>
+                </div>
+            </div>
+
+            <div class="typing-indicator" id="typingIndicator">
+                <span class="typing-dot"></span>
+                <span class="typing-dot"></span>
+                <span class="typing-dot"></span>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <div class="voice-feedback" id="voiceFeedback">
+                🎤 Listening... Speak now!
+            </div>
+            <div class="input-wrapper">
+                <button class="input-btn" onclick="startVoiceInput()" id="voiceBtn" title="Voice Input">
+                    🎤
+                </button>
+                <button class="input-btn" onclick="openCamera()" title="Take Photo">
+                    📷
+                </button>
+                <input 
+                    type="text" 
+                    class="input-field" 
+                    id="messageInput"
+                    placeholder="Type your message..."
+                    onkeypress="handleKeyPress(event)"
+                >
+                <button class="send-btn" onclick="sendMessage()">
+                    ➤
+                </button>
+            </div>
+            <div class="helper-buttons">
+                <button class="helper-btn" onclick="getAdult()">
+                    👨‍👩‍👧 Find an Adult
+                </button>
+                <button class="helper-btn" onclick="feelingScared()">
+                    😰 I'm Scared
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Camera Modal -->
+    <div class="modal" id="cameraModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeCamera()">✕</button>
+            <div class="camera-container">
+                <h2 style="color: var(--text-dark); margin-bottom: 15px;">📷 Take a Photo</h2>
+                <p style="color: var(--text-dark); margin-bottom: 20px;">
+                    Show me where it hurts (only if it's safe and not too yucky!)
+                </p>
+                <video id="cameraVideo" autoplay playsinline width="400" height="300"></video>
+                <canvas id="cameraCanvas"></canvas>
+                <img id="capturedImage" class="image-preview" style="display: none;">
+                <div class="modal-buttons">
+                    <button class="modal-btn primary" id="captureBtn" onclick="capturePhoto()">
+                        📸 Take Picture
+                    </button>
+                    <button class="modal-btn secondary" id="retakeBtn" onclick="retakePhoto()" style="display: none;">
+                        🔄 Try Again
+                    </button>
+                    <button class="modal-btn primary" id="usePhotoBtn" onclick="usePhoto()" style="display: none;">
+                        ✅ Use This Photo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>
